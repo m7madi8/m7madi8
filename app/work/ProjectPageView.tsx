@@ -4,6 +4,7 @@ import BrandMark from "../components/BrandMark";
 import LanguageSwitcher from "../components/LanguageSwitcher";
 import CustomCursor from "../components/CustomCursor";
 import ProjectGalleryCarousel from "../components/ProjectGalleryCarousel";
+import VeyroCover from "../components/showcase/VeyroCover";
 import ProjectJsonLd from "../components/ProjectJsonLd";
 import RevealManager from "../components/RevealManager";
 import ScrollFloat from "../components/ScrollFloat";
@@ -72,7 +73,7 @@ export default function ProjectPageView({ slug, locale }: ProjectPageViewProps) 
           </div>
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <LanguageSwitcher locale={locale} variant="inline" />
-            {comingSoon ? (
+            {comingSoon || project.status === "concept" ? (
               <span className="badge">{projectStatusLabel(project, locale)}</span>
             ) : (
               <span className="badge badge-live">{c.live}</span>
@@ -127,6 +128,10 @@ export default function ProjectPageView({ slug, locale }: ProjectPageViewProps) 
               decoding="async"
             />
           </div>
+        ) : project.slug === "veyro" ? (
+          <div className="case-hero-image reveal mt-8 sm:mt-10" data-reveal>
+            <VeyroCover />
+          </div>
         ) : null}
 
         {project.figureNote ? (
@@ -176,10 +181,15 @@ export default function ProjectPageView({ slug, locale }: ProjectPageViewProps) 
               <div className="case-meta-item">
                 <dt>{c.status}</dt>
                 <dd>
-                  {comingSoon ? projectStatusLabel(project, locale) : c.live}
+                  {comingSoon || project.status === "concept"
+                    ? projectStatusLabel(project, locale)
+                    : c.live}
                 </dd>
               </div>
             </dl>
+            {project.lede ? (
+              <p className="mt-6 text-sm tracking-[0.22em] text-white">{project.lede}</p>
+            ) : null}
             <p className="case-lede mt-8">{project.overview}</p>
           </div>
 

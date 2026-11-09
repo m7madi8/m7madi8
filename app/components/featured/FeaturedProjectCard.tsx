@@ -79,7 +79,7 @@ export default function FeaturedProjectCard({
             <span className="featured-card-category">{category}</span>
             <span
               className={`featured-card-status ${
-                comingSoon
+                comingSoon || project.status === "concept"
                   ? "featured-card-status--soon"
                   : "featured-card-status--live"
               }`}

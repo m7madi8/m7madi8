@@ -47,4 +47,8 @@ export const PROJECT_SHOWCASE_META: Record<
     category: "Artist Portfolio",
     stack: ["React", "Vite", "Framer Motion"],
   },
+  "angela-maria": {
+    category: "Yoga · Handcraft",
+    stack: [],
+  },
 };

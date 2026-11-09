@@ -186,6 +186,10 @@ a {
   scroll-margin-top: 6rem;
 }
 
+.work-chapters + .section-block {
+  margin-top: clamp(5.5rem, 9vw, 7.5rem);
+}
+
 .section-block:first-of-type {
   margin-top: 0;
 }

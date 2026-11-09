@@ -4,6 +4,7 @@ import image99 from "../../img/99.webp";
 import imageSamarammar from "../../img/samar-ammar-cover.webp";
 
 import image04 from "../../img/04.webp";
+import imageAngela from "../../img/angila.png";
 import image88 from "../../img/88.webp";
 import image8 from "../../img/8.webp";
 import imageDarna from "../../img/darna.webp";
@@ -11,6 +12,7 @@ import imageHealthyMama from "../../img/healthy-mama.webp";
 import imageOdArchitects from "../../img/od-architects.webp";
 import imageWolveStore from "../../img/wolve-store.webp";
 import imageBasharHroub from "../../img/bashar-hroub.webp";
+import imageSamSkin from "../../img/samskin.png";
 import nanasUiChicken from "../../img/nanas-biets/ui-dumplings-chicken.webp";
 import nanasUiDates from "../../img/nanas-biets/ui-date-balls.webp";
 import nanasUiMeat from "../../img/nanas-biets/ui-dumplings-meat.webp";
@@ -26,7 +28,7 @@ import cafeUiNavigation from "../../img/99cafe/ui-navigation.webp";
 import cafeUiMenu from "../../img/99cafe/ui-menu.webp";
 import cafeUiDrinks from "../../img/99cafe/ui-drinks.webp";
 
-export type ProjectStatus = "live" | "coming-soon" | "launching";
+export type ProjectStatus = "live" | "coming-soon" | "launching" | "concept";
 
 export type ProjectGalleryItem = {
   src: StaticImageData;
@@ -49,6 +51,8 @@ export type Project = {
   status?: ProjectStatus;
   /** Visible label when a cover image shows illustrative figures */
   figureNote?: string;
+  /** Editorial line under the case-study title */
+  lede?: string;
   /** Short category label for showcase cards */
   category?: string;
   /** Technology / craft stack shown on showcase cards */
@@ -67,12 +71,15 @@ export function isComingSoon(project: Project): boolean {
 export function projectStatusLabel(project: Project): string {
   if (project.status === "launching") return "Launching";
   if (project.status === "coming-soon") return "In development";
+  if (project.status === "concept") return "Concept";
   return "Live";
 }
 
 /** Sites a visitor can open. In-development, launching, and entries without a URL are excluded. */
 export function getLiveProjects(): Project[] {
-  return projects.filter((p) => !isComingSoon(p) && Boolean(p.url));
+  return projects.filter(
+    (p) => p.status !== "concept" && !isComingSoon(p) && Boolean(p.url)
+  );
 }
 
 export const projects: Project[] = [
@@ -226,7 +233,7 @@ export const projects: Project[] = [
   },
   {
     slug: "shape-up",
-    title: "Shape Up",
+    title: "Shape Up by Linda",
     status: "coming-soon",
     image: image88,
     context: "Women's fitness studio",
@@ -265,6 +272,27 @@ export const projects: Project[] = [
       "In active development — publishing soon.",
     overview:
       "Postpartum assessments, guidance, and curated resources — built for every mother.",
+  },
+  {
+    slug: "angela-maria",
+    title: "Angela-Maria",
+    status: "coming-soon",
+    image: imageAngela,
+    context: "Yoga, gatherings, and The Art of Stillness",
+    summary:
+      "A quiet personal site for Angela-Maria — in-person gatherings, online practice, and handmade pieces — where the next step is a conversation.",
+    goal: "Make three ways of meeting her work obvious: a workshop in the room, a session online, or a piece for a quiet corner. Then let the visitor ask.",
+    build:
+      "One editorial site for the practice and the atelier. Workshops, online courses, and 1:1 sessions sit beside The Art of Stillness. There is no cart and no checkout — price, availability, and details are confirmed together.",
+    work: [
+      "Set the paths in plain sight: in-person gatherings (yoga, cacao ceremony, women's circles), online courses at a personal pace, and 1:1 sessions.",
+      "Shaped the shop as an atelier — materials, dimensions, and care — with price on request.",
+      "Pointed every inquiry to a message that matches the context: a workshop, a course, or a piece.",
+    ],
+    result:
+      "In preparation for a full launch with Angela-Maria. The site can be previewed while workshop logistics and some piece prices are still being set with her.",
+    overview:
+      "Movement and handmade work in one quiet place. You read, then you write — nothing is added to a cart.",
   },
   {
     slug: "nanas-biets",
@@ -377,5 +405,52 @@ export const projects: Project[] = [
     result: "In active development — publishing soon.",
     overview:
       "Contemporary artist portfolio — gallery, motion, and commission inquiry, built with React, Vite, and Framer Motion.",
+  },
+  {
+    slug: "veyro",
+    title: "VÉYRO",
+    status: "concept",
+    lede: "FORM. WITHOUT NOISE.",
+    context: "Contemporary Fashion — Brand Concept",
+    summary:
+      "A study in modern fashion, visual restraint, and editorial expression.",
+    goal: "VÉYRO explores a contemporary fashion identity built on clarity, confident composition, and visual restraint. It is a way of looking — a concept, not a house with a history.",
+    build:
+      "The direction is monochrome, editorial, and spare. Photography leads. Type sits in the space it leaves. A digital presentation would follow the same rules: a homepage that feels like a campaign, collections found without noise, and a product page where the garment is the page.",
+    work: [
+      "Monochromatic contrast, held to a few tones.",
+      "Editorial typography — widely tracked, never decorative.",
+      "Fashion-led photography with room around the figure.",
+      "Negative space treated as part of the composition.",
+      "Interactions kept minimal and precise.",
+    ],
+    result:
+      "A concept for how a fashion identity can appear online without raising its voice. No campaign has been published, and no shop is claimed as live.",
+    overview:
+      "A study in modern fashion, visual restraint, and editorial expression.",
+  },
+  {
+    slug: "sam-skin",
+    title: "SAM SKIN",
+    status: "concept",
+    lede: "THE ART OF SKIN.",
+    url: "https://samskin.vercel.app/",
+    image: imageSamSkin,
+    context: "Skincare — Brand Concept",
+    summary:
+      "A quiet gallery of four pieces, and one short morning ritual.",
+    goal: "SAM SKIN is a display concept for a contemporary care house — not a real brand, and not a crowded shop. Skin is shaped by attention, not corrected. The site holds four pieces inside one simple routine.",
+    build:
+      "An editorial walk: a campaign opening, the four objects, a short philosophy, an interactive ritual, and a closing image. A bag and a product view stay quiet. Nothing asks the visitor to hurry.",
+    work: [
+      "Four pieces, one sequence: Pure Form to cleanse, Dew Elixir to hydrate, Velvet Skin to moisturize, Solar Veil to protect.",
+      "A morning suggestion, not a medical protocol.",
+      "Philosophy set against correction — skin deserves to be understood.",
+      "A collection gallery with room around each piece.",
+    ],
+    result:
+      "A viewable concept. No house, no clients, and no claim about skin. The site is there to show the idea.",
+    overview:
+      "A quiet gallery of four pieces, and one short morning ritual.",
   },
 ];

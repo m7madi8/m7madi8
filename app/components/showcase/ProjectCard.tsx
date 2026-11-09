@@ -10,6 +10,7 @@ import { projectStatusLabel } from "../../../lib/i18n/projects";
 import { workProjectPath } from "../../../lib/i18n/paths";
 import { isComingSoon, type Project } from "../../data/projects";
 import ProjectHoverEffect from "./ProjectHoverEffect";
+import VeyroCover from "./VeyroCover";
 
 export type ProjectCardVariant = "featured" | "standard" | "editorial" | "compact";
 
@@ -80,6 +81,8 @@ export default function ProjectCard({
                 priority={variant === "featured" && index === 0}
                 decoding="async"
               />
+            ) : project.slug === "veyro" ? (
+              <VeyroCover />
             ) : (
               <div className="showcase-card-placeholder">
                 <span>{project.title}</span>
@@ -97,7 +100,7 @@ export default function ProjectCard({
             <span className="showcase-card-category">{category}</span>
             <span
               className={`showcase-card-status ${
-                comingSoon
+                comingSoon || project.status === "concept"
                   ? "showcase-card-status--soon"
                   : "showcase-card-status--live"
               }`}

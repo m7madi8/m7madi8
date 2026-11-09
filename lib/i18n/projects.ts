@@ -44,9 +44,11 @@ export function projectStatusLabel(
   if (locale === "ar") {
     if (project.status === "launching") return "قريباً";
     if (project.status === "coming-soon") return "قيد التطوير";
+    if (project.status === "concept") return "مفهوم";
     return "مباشر";
   }
   if (project.status === "launching") return "Launching";
   if (project.status === "coming-soon") return "In development";
+  if (project.status === "concept") return "Concept";
   return "Live";
 }
