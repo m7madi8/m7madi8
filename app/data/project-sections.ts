@@ -32,10 +32,10 @@ export const projectSections: ProjectSection[] = [
   {
     id: "movement",
     eyebrow: "Movement & health",
-    title: "Yoga, training, and women's health",
+    title: "Dance, yoga, training, and women's health",
     description:
-      "A yoga practice, a women's studio, postpartum care, and handmade work offered in the same quiet.",
-    slugs: ["nawal-omar-yoga", "shape-up", "healthy-mama", "angela-maria"],
+      "Dance, yoga, women’s fitness, postpartum care, and handmade work — each with its own rhythm.",
+    slugs: ["seham-latino", "nawal-omar-yoga", "shape-up", "healthy-mama", "angela-maria"],
     layout: "compact",
   },
   {

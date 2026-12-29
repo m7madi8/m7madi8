@@ -7,6 +7,10 @@ export const PROJECT_SHOWCASE_META: Record<
     category: "Operational System · Founder",
     stack: ["Product", "Brand", "Intelligence"],
   },
+  "seham-latino": {
+    category: "Dance · Digital Academy",
+    stack: [],
+  },
   "99cafe": {
     category: "Brand · Cafe",
     stack: ["Next.js", "TypeScript", "Tailwind"],

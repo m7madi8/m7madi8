@@ -18,7 +18,7 @@ import { getLiveProjects, projects } from "../data/projects";
 
 const FEATURED_SLUGS = [
   "omino",
-  "nanas-biets",
+  "seham-latino",
   "od-architects",
   "99cafe",
   "nawal-omar-yoga",

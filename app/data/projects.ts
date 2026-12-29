@@ -1,6 +1,7 @@
 import imageOmino from "../../img/omino-s26-ultra-poster-1440x1800.png";
 import type { StaticImageData } from "next/image";
 import image99 from "../../img/99.webp";
+import imageSehamLatino from "../../img/seham-latino-cover.webp";
 import imageSamarammar from "../../img/samar-ammar-cover.webp";
 
 import image04 from "../../img/04.webp";
@@ -107,6 +108,33 @@ export const projects: Project[] = [
     result: "Built and ready. Launching early 2027.",
     figureNote:
       "The revenue and order figures on this poster are sample interface data, not verified business results.",
+  },
+  {
+    slug: "seham-latino",
+    title: "Seham Latino",
+    status: "live",
+    url: "https://www.sehamlatino.co/",
+    image: imageSehamLatino,
+    coverLayout: "poster",
+    category: "Dance · Digital Academy",
+    stack: [],
+    context: "Dance, movement & a bilingual digital academy",
+    summary:
+      "A digital home for Seham Latino — where dance, personal expression, and learning come together.",
+    overview:
+      "Movement is Seham’s language. A digital experience that carries her personality into every step, from discovering her practice to learning at your own pace.",
+    goal:
+      "Translate Seham’s artistic identity into an online experience that feels personal, refined, and alive — while making learning and registration effortless.",
+    build:
+      "A bilingual brand experience and online dance academy, bringing recorded courses, in-person programs, private lessons, registration, and payments into one place, with a dedicated space for managing the academy.",
+    work: [
+      "An editorial visual direction inspired by movement, fabric, and rich burgundy tones.",
+      "Clear journeys from discovering a class to registration, payment, and personal learning.",
+      "A private learning space for students, with structured lessons and progress tracking.",
+      "One cohesive experience for the audience and the team behind the academy.",
+    ],
+    result:
+      "A live digital academy that reflects Seham’s identity and brings her classes, students, and day-to-day operations together.",
   },
   {
     slug: "99cafe",
