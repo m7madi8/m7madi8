@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Locale } from "../../lib/i18n/config";
 import { getMessages } from "../../lib/i18n/messages";
 import { contactHash } from "../../lib/i18n/paths";
-import { SEO_PORTRAIT } from "../../lib/seo-config";
+import aboutPortrait from "../../img/mohammad-hroub-about.webp";
 import s from "./About.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -122,9 +122,9 @@ export default function About({ liveCount, locale }: AboutProps) {
         if (photo.current) {
           gsap.fromTo(
             photo.current,
-            { yPercent: 5, scale: 1.07 },
+            { yPercent: 2, scale: 1.03 },
             {
-              yPercent: -5,
+              yPercent: -2,
               scale: 1,
               ease: "none",
               scrollTrigger: {
@@ -188,7 +188,7 @@ export default function About({ liveCount, locale }: AboutProps) {
             <div className={s.frame}>
               <div ref={photo} className={s.photo}>
                 <Image
-                  src={SEO_PORTRAIT.webp}
+                  src={aboutPortrait}
                   alt={copy.portraitAlt}
                   fill
                   sizes="(min-width: 1024px) 22rem, 88vw"
