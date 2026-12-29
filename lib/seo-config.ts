@@ -68,11 +68,13 @@ export const SEO_PORTRAIT = {
 } as const;
 
 export const SEO_OG = {
-  png: "/og.png",
-  webp: "/og.webp",
+  png: "/hroub-share.png",
+  webp: "/hroub-share.webp",
+  squarePng: "/hroub-share-square.png",
   width: 1200,
   height: 630,
-  alt: "Mohammad Hroub | محمد حروب — Websites & Operational Systems",
+  squareSize: 1200,
+  alt: "HROUB — brand mark and wordmark on black",
 } as const;
 
 export const SEO_KEYWORDS = [
@@ -273,7 +275,7 @@ export function getOpenGraphImages(): NonNullable<
 >["images"] {
   return [
     {
-      url: SEO_OG.png,
+      url: absoluteUrl(SEO_OG.png),
       secureUrl: absoluteUrl(SEO_OG.png),
       width: SEO_OG.width,
       height: SEO_OG.height,
@@ -281,12 +283,12 @@ export function getOpenGraphImages(): NonNullable<
       type: "image/png",
     },
     {
-      url: SEO_PORTRAIT.jpeg,
-      secureUrl: absoluteUrl(SEO_PORTRAIT.jpeg),
-      width: SEO_PORTRAIT.width,
-      height: SEO_PORTRAIT.height,
-      alt: SEO_PORTRAIT.alt,
-      type: "image/jpeg",
+      url: absoluteUrl(SEO_OG.squarePng),
+      secureUrl: absoluteUrl(SEO_OG.squarePng),
+      width: SEO_OG.squareSize,
+      height: SEO_OG.squareSize,
+      alt: SEO_OG.alt,
+      type: "image/png",
     },
   ];
 }

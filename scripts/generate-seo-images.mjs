@@ -1,32 +1,26 @@
 import sharp from "sharp";
 import path from "node:path";
+import { readFile, copyFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const src = path.join(root, "img/IMG_20261012_060714.jpg");
 const pub = path.join(root, "public");
 
-const W = 1200;
-const H = 630;
+const readLogo = async (filename) => {
+  const source = await readFile(path.join(pub, "brand", filename), "utf8");
+  return source.replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
+};
+const symbol = await readLogo("hroub-symbol.svg");
+const wordmark = await readLogo("hroub-wordmark.svg");
 
-const portraitBuf = await sharp(src)
-  .rotate()
-  .resize(520, 620, { fit: "cover", position: "top" })
-  .toBuffer();
-
-const svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#060708"/>
-      <stop offset="100%" stop-color="#12141a"/>
-    </linearGradient>
-  </defs>
-  <rect width="100%" height="100%" fill="url(#g)"/>
-  <text x="72" y="200" fill="#f5f5f4" font-family="Arial,Helvetica,sans-serif" font-size="64" font-weight="700">Mohammad Hroub</text>
-  <text x="72" y="268" fill="#8b919a" font-family="Arial,Helvetica,sans-serif" font-size="28">محمد حروب</text>
-  <text x="72" y="330" fill="#c8c8c8" font-family="Arial,Helvetica,sans-serif" font-size="22" font-style="italic">Silent code / massive impact.</text>
-  <text x="72" y="400" fill="#8b919a" font-family="Arial,Helvetica,sans-serif" font-size="18">Full-Stack Developer — Websites and Systems</text>
-</svg>`;
+function shareArtwork(width, height, symbolWidth, symbolY, wordmarkWidth, wordmarkY) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+    <rect width="100%" height="100%" fill="#000"/>
+    <g transform="translate(${(width-symbolWidth)/2} ${symbolY}) scale(${symbolWidth/333})">${symbol}</g>
+    <g transform="translate(${(width-wordmarkWidth)/2} ${wordmarkY}) scale(${wordmarkWidth/932})">${wordmark}</g>
+  </svg>`;
+}
 
 await sharp(src)
   .rotate()
@@ -40,13 +34,20 @@ await sharp(src)
   .jpeg({ quality: 90, mozjpeg: true })
   .toFile(path.join(pub, "mohammad-hroub-portrait.jpg"));
 
-await sharp(Buffer.from(svg))
-  .composite([{ input: portraitBuf, left: W - 560, top: 5 }])
+await sharp(Buffer.from(shareArtwork(1200, 630, 275, 102, 470, 405)))
   .png()
-  .toFile(path.join(pub, "og.png"));
+  .toFile(path.join(pub, "hroub-share.png"));
 
-await sharp(path.join(pub, "og.png"))
-  .webp({ quality: 90 })
-  .toFile(path.join(pub, "og.webp"));
+await sharp(Buffer.from(shareArtwork(1200, 1200, 545, 220, 808, 788)))
+  .png()
+  .toFile(path.join(pub, "hroub-share-square.png"));
+
+await sharp(path.join(pub, "hroub-share.png"))
+  .webp({ quality: 95 })
+  .toFile(path.join(pub, "hroub-share.webp"));
+
+// Preserve legacy URLs for already-shared links that might still request them.
+await copyFile(path.join(pub, "hroub-share.png"), path.join(pub, "og.png"));
+await copyFile(path.join(pub, "hroub-share.webp"), path.join(pub, "og.webp"));
 
 console.log("SEO images written to public/");

@@ -71,10 +71,7 @@ export default function SeoJsonLd() {
     email: `mailto:${SEO_PERSON.email}`,
     jobTitle: SEO_PERSON.jobTitle,
     description: SEO_PERSON.descriptionEn,
-    image: [
-      { "@id": `${url}/#portrait` },
-      { "@id": `${url}/#ogimage` },
-    ],
+    image: { "@id": `${url}/#portrait` },
     knowsAbout: [
       "Web Development",
       "Full-Stack Development",
