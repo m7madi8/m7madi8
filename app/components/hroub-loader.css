@@ -1,0 +1,127 @@
+/* HROUB — assembled symbol and split-curtain reveal. */
+.hroub-initial-loader {
+  --intro-mark-width: clamp(8.5rem, 20vw, 16.5rem);
+  --intro-ease: cubic-bezier(.22,.8,.25,1);
+  --intro-split: cubic-bezier(.76,0,.24,1);
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  direction: ltr;
+  pointer-events: auto;
+  animation: hroub-loader-failsafe 1ms 4.5s forwards;
+}
+.hroub-initial-loader[data-phase="hide"] { pointer-events: none; }
+.hroub-loader-panel {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+  transition: transform 740ms var(--intro-split);
+  will-change: transform;
+}
+.hroub-loader-panel--left { left: 0; }
+.hroub-loader-panel--right { right: 0; }
+.hroub-loader-panel-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.hroub-loader-panel--right .hroub-loader-panel-inner { left: -100%; }
+.hroub-loader-panel-logo {
+  width: var(--intro-mark-width);
+  height: auto;
+  display: block;
+  opacity: 0;
+}
+.hroub-loader-assembly {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.hroub-loader-assembly-mark {
+  position: relative;
+  width: var(--intro-mark-width);
+  aspect-ratio: 335 / 304;
+  animation: hroub-mark-settle 1050ms var(--intro-ease) both;
+}
+.hroub-loader-piece {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform, clip-path, opacity;
+}
+.hroub-loader-piece--left {
+  clip-path: inset(0 70.5% 0 0);
+  animation: hroub-left-in 560ms var(--intro-ease) 20ms both;
+}
+.hroub-loader-piece--right {
+  clip-path: inset(0 0 0 70.999%);
+  animation: hroub-right-in 560ms var(--intro-ease) 100ms both;
+}
+.hroub-loader-piece--ribbon {
+  clip-path: inset(0 29% 0 29.5%);
+  animation: hroub-ribbon-in 560ms cubic-bezier(.65,0,.17,1) 390ms both;
+}
+.hroub-loader-piece--whole {
+  opacity: 0;
+  animation: hroub-whole-in 1ms 970ms forwards;
+}
+.hroub-initial-loader[data-phase="hide"] .hroub-loader-assembly { visibility: hidden; }
+.hroub-initial-loader[data-phase="hide"] .hroub-loader-panel-logo { opacity: 1; }
+.hroub-initial-loader[data-phase="hide"] .hroub-loader-panel--left { transform: translateX(-101%); }
+.hroub-initial-loader[data-phase="hide"] .hroub-loader-panel--right { transform: translateX(101%); }
+@keyframes hroub-left-in {
+  from { opacity: 0; transform: translateY(30px); clip-path: inset(100% 70.5% 0 0); }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(0 70.5% 0 0); }
+}
+@keyframes hroub-right-in {
+  from { opacity: 0; transform: translateY(-30px); clip-path: inset(0 0 100% 71%); }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 71%); }
+}
+@keyframes hroub-ribbon-in {
+  from { opacity: 0; transform: translateY(5px); clip-path: inset(0 70.5% 0 29.5%); }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(0 29% 0 29.5%); }
+}
+@keyframes hroub-mark-settle { from { transform: scale(.96); } to { transform: scale(1); } }
+@keyframes hroub-whole-in { to { opacity: 1; } }
+@keyframes hroub-loader-failsafe { to { visibility: hidden; pointer-events: none; } }
+
+.hroub-route-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: #000;
+  color: #fff;
+}
+.hroub-route-loader-mark {
+  display: block;
+  width: clamp(3.5rem, 6vw, 5rem);
+  height: auto;
+  animation: hroub-route-appear 220ms ease-out both;
+}
+@keyframes hroub-route-appear { from { opacity: .4; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hroub-loader-assembly-mark,
+  .hroub-loader-piece,
+  .hroub-route-loader-mark { animation: none; }
+  .hroub-loader-piece:not(.hroub-loader-piece--whole) { display: none; }
+  .hroub-loader-piece--whole { opacity: 1; }
+  .hroub-loader-panel { transition: none; }
+  .hroub-initial-loader[data-phase="hide"] { visibility: hidden; }
+}

@@ -20,6 +20,7 @@ export default function SiteFooter({ locale = "en" }: SiteFooterProps) {
         <BrandMark
           href={homePath(locale)}
           size="display"
+          variant="wordmark"
           tone="light"
           animate={false}
           aria-label={m.homeAria}
@@ -49,7 +50,7 @@ export default function SiteFooter({ locale = "en" }: SiteFooterProps) {
           ))}
         </ul>
         <p className="site-footer-legal">
-          © {year} m. · {m.legal}
+          © {year} HROUB · {m.legal}
         </p>
       </div>
     </footer>

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import type { Locale } from "../../lib/i18n/config";
 import type { StaggeredMenuItem, StaggeredMenuSocialItem } from "./StaggeredMenu";
 import "./StaggeredMenu.css";
+import BrandMark from "./BrandMark";
 
 const StaggeredMenu = dynamic(() => import("./StaggeredMenu"), {
   ssr: false,
@@ -35,7 +36,7 @@ function MenuPlaceholder() {
     <div className="staggered-menu-wrapper fixed-wrapper" aria-hidden>
       <header className="sm-header-placeholder">
         <div className="sm-header-inner">
-          <div className="sm-logo" />
+          <div className="sm-logo"><BrandMark href={null} size="md" animate={false} /></div>
           <nav className="sm-inline-nav" />
           <span className="sm-toggle">
             <span className="sm-toggle-textWrap">Menu</span>

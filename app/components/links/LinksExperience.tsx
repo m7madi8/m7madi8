@@ -59,7 +59,7 @@ export default function LinksExperience({
               tone="light"
               animate={false}
               className="links-footer-mark"
-              aria-label="m."
+              aria-label="HROUB"
             />
             <a
               href="mailto:eslamhuhu1@gmail.com"

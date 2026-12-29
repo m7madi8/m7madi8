@@ -1,27 +1,11 @@
-"use client";
+import HroubGlyph from "./HroubGlyph";
+import "./hroub-loader.css";
 
-import BrandMark from "./BrandMark";
-
+/** Short, calm fallback for route loading; never replay the full intro here. */
 export default function Loader() {
   return (
-    <div
-      className="loader-screen fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[color:var(--background)]"
-      aria-live="polite"
-      aria-label="Loading"
-    >
-      <div className="absolute left-0 top-0 h-[2px] w-full overflow-hidden bg-[color:var(--border)]">
-        <div className="loader-progress-bar h-full bg-[color:var(--accent)]" aria-hidden />
-      </div>
-      <div className="loader-logo-wrap relative">
-        <BrandMark
-          href={null}
-          size="xl"
-          tone="light"
-          animate
-          className="loader-brand-mark"
-          aria-label="m."
-        />
-      </div>
+    <div className="hroub-route-loader" role="status" aria-label="Loading page">
+      <HroubGlyph className="hroub-route-loader-mark" />
     </div>
   );
 }

@@ -347,7 +347,7 @@ const en: Messages = {
   footer: {
     thanks: "Thanks for looking.",
     legal: "Silent Code. Massive Impact.",
-    homeAria: "m. — Home",
+    homeAria: "HROUB — Home",
   },
   contactForm: {
     kicker: "Brief",
@@ -390,7 +390,7 @@ const en: Messages = {
   links: {
     archive: "Archive",
     startProject: "Start a project",
-    homeAria: "m. — Home",
+    homeAria: "HROUB — Home",
   },
   meta: {
     homeTitle: "Mohammad Hroub | محمد حروب",
@@ -580,7 +580,7 @@ const ar: Messages = {
   footer: {
     thanks: "شكراً لزيارتك.",
     legal: "كود هادئ. أثر واضح.",
-    homeAria: "m. — الرئيسية",
+    homeAria: "HROUB — الرئيسية",
   },
   contactForm: {
     kicker: "نبذة",
@@ -623,7 +623,7 @@ const ar: Messages = {
   links: {
     archive: "الأرشيف",
     startProject: "ابدأ مشروعاً",
-    homeAria: "m. — الرئيسية",
+    homeAria: "HROUB — الرئيسية",
   },
   meta: {
     homeTitle: "محمد حروب | Mohammad Hroub — مطور مواقع وأنظمة ويب",
