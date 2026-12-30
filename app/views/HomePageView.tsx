@@ -14,15 +14,7 @@ import PortfolioChrome from "../components/PortfolioChrome";
 import ScrollFloat from "../components/ScrollFloat";
 import SectionHeader from "../components/SectionHeader";
 import SiteFooter from "../components/SiteFooter";
-import { getLiveProjects, projects } from "../data/projects";
-
-const FEATURED_SLUGS = [
-  "omino",
-  "seham-latino",
-  "od-architects",
-  "99cafe",
-  "nawal-omar-yoga",
-] as const;
+import { getLiveProjects } from "../data/projects";
 
 type HomePageViewProps = {
   locale: Locale;
@@ -30,10 +22,7 @@ type HomePageViewProps = {
 
 export default function HomePageView({ locale }: HomePageViewProps) {
   const m = getMessages(locale);
-  const featuredProjects = FEATURED_SLUGS.map((slug) => {
-    const base = projects.find((p) => p.slug === slug)!;
-    return getProjects(locale).find((p) => p.slug === slug) ?? base;
-  });
+  const featuredProjects = getProjects(locale).slice(0, 5);
 
   const liveCount = getLiveProjects().length;
 

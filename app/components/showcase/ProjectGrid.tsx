@@ -15,10 +15,6 @@ function isPortraitCover(project: Project) {
   return project.image.height > project.image.width * 1.08;
 }
 
-function isLeadProject(project: Project) {
-  return project.slug === "omino";
-}
-
 function rowTone(left: Project, right?: Project) {
   if (!right) return "archive-row archive-row--solo";
   const lp = isPortraitCover(left);
@@ -34,8 +30,7 @@ export default function ProjectGrid({
 }: ProjectGridProps) {
   if (projects.length === 0) return null;
 
-  const lead = projects.find(isLeadProject);
-  const rest = projects.filter((project) => !isLeadProject(project));
+  const [lead, ...rest] = projects;
 
   const rows: Project[][] = [];
   for (let i = 0; i < rest.length; i += 2) {
@@ -50,7 +45,7 @@ export default function ProjectGrid({
             project={lead}
             index={projects.findIndex((p) => p.slug === lead.slug)}
             variant="featured"
-            className="showcase-card--poster showcase-card--lead"
+            className={`showcase-card--lead${isPortraitCover(lead) ? " showcase-card--poster" : ""}`}
             locale={locale}
           />
         </div>

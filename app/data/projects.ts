@@ -83,7 +83,8 @@ export function getLiveProjects(): Project[] {
   );
 }
 
-export const projects: Project[] = [
+// Complete archive; only the explicitly selected slugs below are public.
+const projectArchive: Project[] = [
   {
     slug: "omino",
     title: "OMINO",
@@ -482,3 +483,24 @@ export const projects: Project[] = [
       "A quiet gallery of four pieces, and one short morning ritual.",
   },
 ];
+
+/** Public portfolio order. Archived: VÉYRO, Wolve Store, Shape Up, Bashar Hroub.
+ * Temporarily hidden until launch: Healthy Mama, Angela-Maria.
+ * Re-add a slug here to restore its public case study and listing. */
+const publicProjectSlugs = [
+  "seham-latino",
+  "omino",
+  "od-architects",
+  "nawal-omar-yoga",
+  "99cafe",
+  "interior-landscape-elegance",
+  "darna",
+  "nanas-biets",
+  "sam-skin",
+] as const;
+
+export const projects: Project[] = publicProjectSlugs.map((slug) => {
+  const project = projectArchive.find((item) => item.slug === slug);
+  if (!project) throw new Error(`Missing public portfolio project: ${slug}`);
+  return project;
+});
