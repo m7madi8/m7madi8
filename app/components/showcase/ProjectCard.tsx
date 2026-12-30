@@ -38,7 +38,7 @@ export default function ProjectCard({
   const category = project.category ?? meta?.category ?? project.context;
   const caseNumber = String(index + 1).padStart(2, "0");
   const href = workProjectPath(project.slug, locale);
-  const viewProject = getMessages(locale).case.viewProject;
+  const { viewProject, visitSite } = getMessages(locale).case;
 
   const sizes =
     variant === "featured"
@@ -124,16 +124,32 @@ export default function ProjectCard({
                 →
               </span>
             </Link>
-            {project.url && !comingSoon ? (
+            {project.url ? (
               <a
                 href={project.url}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="showcase-card-external"
                 data-cursor
               >
-                Visit site
-                <span aria-hidden>↗</span>
+                <span>{visitSite}</span>
+                <svg
+                  className="showcase-card-external-icon"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M5 15 15 5M6 5h9v9"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </a>
             ) : null}
           </div>

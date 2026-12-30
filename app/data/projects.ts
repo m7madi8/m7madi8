@@ -228,7 +228,7 @@ const projectArchive: Project[] = [
     context: "Interior, exterior & garden design",
     summary: "Showcasing refined interior, exterior, and garden designs.",
     image: imageSamarammar,
-    url: "https://samarammar.com",
+    url: "https://www.samarammar.com/",
     status: "coming-soon",
     goal: "Present refined interior, exterior, and garden design work.",
     build: "A portfolio showcasing elegant spaces and landscapes.",

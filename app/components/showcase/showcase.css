@@ -308,9 +308,35 @@
   transition: color 0.25s ease;
 }
 
+.showcase-card-external-icon {
+  flex: 0 0 auto;
+  transition: transform 0.25s ease;
+}
+
+.showcase-card-external:focus-visible {
+  color: #fff;
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .showcase-card-external:hover {
     color: #fff;
+  }
+
+  .showcase-card-external:hover .showcase-card-external-icon {
+    transform: translate(2px, -2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-card-external-icon {
+    transition: none;
+  }
+
+  .showcase-card-external:hover .showcase-card-external-icon {
+    transform: none;
   }
 }
 
